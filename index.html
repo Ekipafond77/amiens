@@ -98,7 +98,33 @@ h3{font-size:clamp(25px,3vw,32px);line-height:1.12;font-weight:700;letter-spacin
 .tile .main::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
 .tile .main:focus-visible{outline:none}
 .tile:has(.main:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
-.go{margin-top:auto;padding-top:24px;display:flex}
+.apps{position:relative;z-index:2;margin-top:auto;padding-top:24px;max-width:320px}
+.apps-row{display:flex;height:48px;border-radius:980px;overflow:hidden;background:var(--mist);-webkit-mask-image:linear-gradient(#000,#000)}
+.app{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 2px;color:var(--ink);
+  font-size:14px;font-weight:500;line-height:1;letter-spacing:-.012em;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background .2s}
+.app:first-child{padding-left:6px}.app:last-child{padding-right:6px}
+.app+.app::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:1px;background:rgb(0 0 0/.1)}
+.apps .app img{position:static;inset:auto;width:20px;height:20px;max-width:none;margin:0;aspect-ratio:1;object-fit:cover;flex:none;border-radius:5px}
+.app:hover{text-decoration:none;background:rgb(0 0 0/.045)}
+.app:active{background:rgb(0 0 0/.09)}
+.app:focus-visible{outline-offset:-4px;border-radius:980px}
+.plain .apps-row{background:#fff}
+.photo .apps-row,.dark .apps-row{background:rgb(255 255 255/.15);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.photo .app,.dark .app{color:#fff!important}
+.photo .app+.app::before,.dark .app+.app::before{background:rgb(255 255 255/.2)}
+.photo .app:hover,.dark .app:hover{background:rgb(255 255 255/.1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:350px){.app{gap:5px;font-size:13px}.apps .app img{width:18px;height:18px}}
+.apps+.actions{margin-top:14px!important}
+.btn img{border-radius:5.5px}
+.sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:min(420px,100% - 16px);max-width:none;border:0;padding:0 0 calc(8px + env(safe-area-inset-bottom));background:none;color:var(--ink);overflow:visible}
+.sheet::backdrop{background:rgb(0 0 0/.42)}
+.sheet .card{background:#fafafc;border-radius:26px;overflow:hidden}
+.sheet h2{font-size:15px;line-height:1.3;letter-spacing:-.01em;font-weight:600;color:var(--soft);text-align:center;padding:16px 20px 13px}
+.sheet a{display:flex;align-items:center;gap:13px;padding:13px 20px;border-top:.5px solid #d2d2d7;color:var(--ink);font-size:17px;font-weight:500}
+.sheet a:hover{text-decoration:none;background:#f0f0f3}
+.sheet a img{width:30px;height:30px;border-radius:7px}
+.sheet button{display:block;width:100%;margin-top:8px;padding:16px;border:0;border-radius:22px;background:#fff;color:var(--blue);font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;letter-spacing:-.02em;cursor:pointer}
 .big{white-space:nowrap;font-size:clamp(44px,4.4vw,56px);font-weight:700;letter-spacing:-.05em;line-height:1;margin-bottom:14px}
 .big small{font-size:.4em;letter-spacing:-.03em;font-weight:600}
 .note{color:var(--soft);font-size:15px;margin-top:26px;max-width:48em}
@@ -116,7 +142,6 @@ h3{font-size:clamp(25px,3vw,32px);line-height:1.12;font-weight:700;letter-spacin
 .photo.lit img{height:66%;object-position:42% 50%}
 .photo.lit .in{background:linear-gradient(180deg,transparent,#000 42%)}
 .photo p{color:#e8e8ed}
-.photo .go .btn{color:#fff;--fill:rgb(255 255 255/.18);--rim:.7;--rim2:.28;box-shadow:0 8px 24px -6px rgb(0 0 0/.5)}
 .photo .main::after{z-index:1}
 .photo .shops a{background:rgba(255,255,255,.2);color:#fff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .photo .shops a:hover{background:rgba(255,255,255,.32)}
@@ -146,6 +171,7 @@ footer p+p{margin-top:12px}
 footer a{color:#424245;text-decoration:underline}
 
 @media (min-width:760px){
+  .sheet{inset:0;margin:auto;height:max-content}
   .two{grid-template-columns:repeat(2,1fr)}
   .walk{grid-template-columns:repeat(6,1fr)}
   .walk>:nth-child(1),.walk>:nth-child(2){grid-column:span 3}
@@ -157,6 +183,7 @@ footer a{color:#424245;text-decoration:underline}
 @media (min-width:1000px){.three{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:420px){  .day a{grid-template-columns:5.2em 1fr}.day i{display:none}}
 @media (prefers-reduced-motion:no-preference){
+  .sheet[open]{animation:sheet .38s cubic-bezier(.2,.9,.25,1) both}
   .hero-text{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
   .hero-img{animation:glow 1.8s .25s ease-out both}
   @supports (animation-timeline:view()){
@@ -165,6 +192,7 @@ footer a{color:#424245;text-decoration:underline}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.menu .cursor,.btn{transition:none}.btn.down{scale:1}}
 @keyframes up{from{opacity:0;transform:translateY(34px)}}
+@keyframes sheet{from{transform:translateY(60px);opacity:0}}
 @keyframes glow{from{opacity:0;filter:brightness(.2)}}
 </style>
 </head>
@@ -188,7 +216,7 @@ footer a{color:#424245;text-decoration:underline}
     <p>Dimanche 27 décembre. Le marché de Noël, les canaux et la cathédrale en lumière.</p>
     <div class="actions">
       <a class="btn glass" href="#journee">Voir le programme</a>
-      <a class="btn line glass" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Place+Ren%C3%A9+Goblet,+Amiens&amp;destination=Parvis+Notre-Dame,+Amiens&amp;waypoints=Rue+des+Trois+Cailloux,+Amiens%7CPlace+Gambetta,+Amiens%7CPlace+de+l%27H%C3%B4tel+de+Ville,+Amiens%7CPlace+du+Don,+Amiens&amp;travelmode=walking">Itinéraire à pied</a>
+      <a class="btn line glass" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Place+Ren%C3%A9+Goblet,+Amiens&amp;destination=Parvis+Notre-Dame,+Amiens&amp;waypoints=Rue+des+Trois+Cailloux,+Amiens%7CPlace+Gambetta,+Amiens%7CPlace+de+l%27H%C3%B4tel+de+Ville,+Amiens%7CPlace+du+Don,+Amiens&amp;travelmode=walking"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/e9/65/c6e9659d-5554-35a8-5b67-d500214c93c3/maps_2025-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/180x180bb.jpg" width="22" height="22" alt="Google Maps">Itinéraire à pied</a>
     </div>
   </div>
   <img class="hero-img" width="960" height="1229" fetchpriority="high" alt="La façade de la cathédrale d'Amiens illuminée la nuit"
@@ -217,21 +245,21 @@ footer a{color:#424245;text-decoration:underline}
     <div class="grid three">
       <article class="tile rise">
         <div class="big">5 <small>min à pied</small></div>
-        <h3><a class="main" href="https://waze.com/ul?ll=49.892183,2.305071&amp;navigate=yes">Rue Lamartine</a></h3>
+        <h3><a class="main" data-place="49.892183,2.305071" href="https://waze.com/ul?ll=49.892183,2.305071&amp;navigate=yes">Rue Lamartine</a></h3>
         <p>Le premier choix, gratuit aujourd'hui. Regardez aussi la rue Gloriette, juste à côté.</p>
-        <div class="go"><span class="btn small glass"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.6 2.4 2.9 8.3c-.9.4-.8 1.6.1 1.9l5.3 1.5 1.5 5.3c.3.9 1.5 1 1.9.1z"/></svg>Ouvrir dans Waze</span></div>
+        <div class="apps" role="group" aria-label="Ouvrir Rue Lamartine dans"><div class="apps-row"><a class="app" href="https://waze.com/ul?ll=49.892183,2.305071&amp;navigate=yes"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/47/c5/e347c531-78b2-1933-7a21-eef3dc85da25/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Waze</a><a class="app" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue%20Lamartine%2C%2080000%20Amiens&amp;travelmode=driving"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/e9/65/c6e9659d-5554-35a8-5b67-d500214c93c3/maps_2025-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy"><span><span class="sr">Google </span>Maps</span></a><a class="app" href="https://maps.apple.com/?daddr=49.892183,2.305071&amp;dirflg=d"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/98/53/2e/98532ed4-879d-02f7-5021-84082f28593e/mapsCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Plans</a></div></div>
       </article>
       <article class="tile rise">
         <div class="big">6-9 <small>min à pied</small></div>
-        <h3><a class="main" href="https://waze.com/ul?ll=49.888979,2.299114&amp;navigate=yes">Mail Albert 1er</a></h3>
+        <h3><a class="main" data-place="49.888979,2.299114" href="https://waze.com/ul?ll=49.888979,2.299114&amp;navigate=yes">Mail Albert 1er</a></h3>
         <p>Si la rue Lamartine est pleine. Gratuit aussi.</p>
-        <div class="go"><span class="btn small glass"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.6 2.4 2.9 8.3c-.9.4-.8 1.6.1 1.9l5.3 1.5 1.5 5.3c.3.9 1.5 1 1.9.1z"/></svg>Ouvrir dans Waze</span></div>
+        <div class="apps" role="group" aria-label="Ouvrir Mail Albert 1er dans"><div class="apps-row"><a class="app" href="https://waze.com/ul?ll=49.888979,2.299114&amp;navigate=yes"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/47/c5/e347c531-78b2-1933-7a21-eef3dc85da25/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Waze</a><a class="app" href="https://www.google.com/maps/dir/?api=1&amp;destination=Mail%20Albert%201er%2C%2080000%20Amiens&amp;travelmode=driving"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/e9/65/c6e9659d-5554-35a8-5b67-d500214c93c3/maps_2025-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy"><span><span class="sr">Google </span>Maps</span></a><a class="app" href="https://maps.apple.com/?daddr=49.888979,2.299114&amp;dirflg=d"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/98/53/2e/98532ed4-879d-02f7-5021-84082f28593e/mapsCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Plans</a></div></div>
       </article>
       <article class="tile rise">
         <div class="big">3,50 € <small>les 4 h</small></div>
-        <h3><a class="main" href="https://waze.com/ul?ll=49.891977,2.308984&amp;navigate=yes">Parking Amiens 2</a></h3>
+        <h3><a class="main" data-place="49.891977,2.308984" href="https://waze.com/ul?ll=49.891977,2.308984&amp;navigate=yes">Parking Amiens 2</a></h3>
         <p>La solution couverte, ouverte 24 h/24. Hauteur maximale : 1,80 m.</p>
-        <div class="go"><span class="btn small glass"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.6 2.4 2.9 8.3c-.9.4-.8 1.6.1 1.9l5.3 1.5 1.5 5.3c.3.9 1.5 1 1.9.1z"/></svg>Ouvrir dans Waze</span></div>
+        <div class="apps" role="group" aria-label="Ouvrir Parking Amiens 2 dans"><div class="apps-row"><a class="app" href="https://waze.com/ul?ll=49.891977,2.308984&amp;navigate=yes"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/47/c5/e347c531-78b2-1933-7a21-eef3dc85da25/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Waze</a><a class="app" href="https://www.google.com/maps/dir/?api=1&amp;destination=Parking%20Effia%20Amiens%202%2C%20Boulevard%20d%27Alsace%20Lorraine%2C%20Amiens&amp;travelmode=driving"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/e9/65/c6e9659d-5554-35a8-5b67-d500214c93c3/maps_2025-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy"><span><span class="sr">Google </span>Maps</span></a><a class="app" href="https://maps.apple.com/?daddr=49.891977,2.308984&amp;dirflg=d"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/98/53/2e/98532ed4-879d-02f7-5021-84082f28593e/mapsCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Plans</a></div></div>
       </article>
     </div>
     <p class="note">Temps de marche jusqu'à la rue des Trois-Cailloux. Sur place, les panneaux ont toujours raison. <a target="_blank" rel="noopener" href="https://www.amiens.fr/Vivre-a-Amiens/Mobilite/Le-stationnement/payer-son-stationnement">Règle officielle de la ville ↗</a></p>
@@ -241,7 +269,7 @@ footer a{color:#424245;text-decoration:underline}
 <section id="balader">
   <div class="wrap">
     <h2>Cinq arrêts. Deux kilomètres.</h2>
-    <p class="lede">Le <a target="_blank" rel="noopener" href="https://www.amiens.fr/Liens-utiles/Marche-de-Noel">marché de Noël</a> relie les trois premiers, <b>de 11 h à 19 h 30.</b> Touchez un lieu pour l'ouvrir dans Waze.</p>
+    <p class="lede">Le <a target="_blank" rel="noopener" href="https://www.amiens.fr/Liens-utiles/Marche-de-Noel">marché de Noël</a> relie les trois premiers, <b>de 11 h à 19 h 30.</b> Touchez un lieu ou une boutique, puis choisissez Waze, Google Maps ou Plans.</p>
   </div>
 </section>
 
@@ -250,57 +278,57 @@ footer a{color:#424245;text-decoration:underline}
     <div class="grid walk" style="margin-top:0">
 
       <article class="tile rise">
-        <h3>1. <a class="main" href="https://waze.com/ul?ll=49.891236,2.303027&amp;navigate=yes">Rue de Noyon et place René-Goblet</a></h3>
+        <h3>1. <a class="main" data-place="49.891236,2.303027" href="https://waze.com/ul?ll=49.891236,2.303027&amp;navigate=yes">Rue de Noyon et place René-Goblet</a></h3>
         <p>Le début du marché, avec la patinoire gratuite du square Saint-Denis.</p>
         <ul class="shops">
-          <li><a href="https://waze.com/ul?ll=49.890708,2.305502&amp;navigate=yes">HEMA <span>10-19 h</span></a></li>
-          <li><a href="https://waze.com/ul?ll=49.891017,2.304472&amp;navigate=yes">Magical Store <span>11-20 h</span></a></li>
-          <li><a href="https://waze.com/ul?ll=49.890922,2.305032&amp;navigate=yes">Skyclub Vintage <span>14 h-18 h 30</span></a></li>
+          <li><a data-place="49.890708,2.305502" href="https://waze.com/ul?ll=49.890708,2.305502&amp;navigate=yes">HEMA <span>10-19 h</span></a></li>
+          <li><a data-place="49.890879,2.304352" href="https://waze.com/ul?ll=49.890879,2.304352&amp;navigate=yes">Magical Store <span>11-20 h</span></a></li>
+          <li><a data-place="49.891156,2.304702" href="https://waze.com/ul?ll=49.891156,2.304702&amp;navigate=yes">Skyclub Vintage <span>14 h-18 h 30</span></a></li>
         </ul>
-        <div class="go"><span class="btn small line glass"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.6 2.4 2.9 8.3c-.9.4-.8 1.6.1 1.9l5.3 1.5 1.5 5.3c.3.9 1.5 1 1.9.1z"/></svg>Ouvrir dans Waze</span></div>
+        <div class="apps" role="group" aria-label="Ouvrir Place René-Goblet dans"><div class="apps-row"><a class="app" href="https://waze.com/ul?ll=49.891236,2.303027&amp;navigate=yes"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/47/c5/e347c531-78b2-1933-7a21-eef3dc85da25/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Waze</a><a class="app" href="https://www.google.com/maps/search/?api=1&amp;query=Place%20Ren%C3%A9%20Goblet%2C%20Amiens"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/e9/65/c6e9659d-5554-35a8-5b67-d500214c93c3/maps_2025-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy"><span><span class="sr">Google </span>Maps</span></a><a class="app" href="https://maps.apple.com/?q=Place%20Ren%C3%A9-Goblet&amp;ll=49.891236,2.303027"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/98/53/2e/98532ed4-879d-02f7-5021-84082f28593e/mapsCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Plans</a></div></div>
       </article>
 
       <article class="tile rise">
-        <h3>2. <a class="main" href="https://waze.com/ul?ll=49.892314,2.299984&amp;navigate=yes">Rue des Trois-Cailloux</a></h3>
+        <h3>2. <a class="main" data-place="49.892314,2.299984" href="https://waze.com/ul?ll=49.892314,2.299984&amp;navigate=yes">Rue des Trois-Cailloux</a></h3>
         <p>La grande rue commerçante, bordée de chalets.</p>
         <ul class="shops">
-          <li><a href="https://waze.com/ul?ll=49.892659,2.299407&amp;navigate=yes">Aroma-Zone <span>11-19 h</span></a></li>
-          <li><a href="https://waze.com/ul?ll=49.892494,2.299351&amp;navigate=yes">Pimkie <span>11-19 h</span></a></li>
-          <li><a href="https://waze.com/ul?ll=49.892238,2.300532&amp;navigate=yes">Devred <span>11-18 h</span></a></li>
-          <li><a href="https://waze.com/ul?ll=49.892044,2.300578&amp;navigate=yes">Bougies de Charroux <span>14-19 h</span></a></li>
+          <li><a data-place="49.892659,2.299407" href="https://waze.com/ul?ll=49.892659,2.299407&amp;navigate=yes">Aroma-Zone <span>11-19 h</span></a></li>
+          <li><a data-place="49.892494,2.299351" href="https://waze.com/ul?ll=49.892494,2.299351&amp;navigate=yes">Pimkie <span>11-19 h</span></a></li>
+          <li><a data-place="49.892238,2.300532" href="https://waze.com/ul?ll=49.892238,2.300532&amp;navigate=yes">Devred <span>11-18 h</span></a></li>
+          <li><a data-place="49.892044,2.300578" href="https://waze.com/ul?ll=49.892044,2.300578&amp;navigate=yes">Bougies de Charroux <span>14-19 h</span></a></li>
         </ul>
-        <div class="go"><span class="btn small line glass"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.6 2.4 2.9 8.3c-.9.4-.8 1.6.1 1.9l5.3 1.5 1.5 5.3c.3.9 1.5 1 1.9.1z"/></svg>Ouvrir dans Waze</span></div>
+        <div class="apps" role="group" aria-label="Ouvrir Rue des Trois-Cailloux dans"><div class="apps-row"><a class="app" href="https://waze.com/ul?ll=49.892314,2.299984&amp;navigate=yes"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/47/c5/e347c531-78b2-1933-7a21-eef3dc85da25/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Waze</a><a class="app" href="https://www.google.com/maps/search/?api=1&amp;query=Rue%20des%20Trois%20Cailloux%2C%20Amiens"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/e9/65/c6e9659d-5554-35a8-5b67-d500214c93c3/maps_2025-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy"><span><span class="sr">Google </span>Maps</span></a><a class="app" href="https://maps.apple.com/?q=Rue%20des%20Trois-Cailloux&amp;ll=49.892314,2.299984"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/98/53/2e/98532ed4-879d-02f7-5021-84082f28593e/mapsCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Plans</a></div></div>
       </article>
 
       <article class="tile photo rise">
         <img loading="lazy" width="768" height="1024" alt="Terrasses et chalet de Noël place Gambetta, décembre 2026" src="https://upload.wikimedia.org/wikipedia/commons/8/81/Amiens%2C_Fr-80%2CNo%C3%ABl_2026.jpg">
         <div class="in">
-          <h3>3. <a class="main" href="https://waze.com/ul?ll=49.893516,2.297593&amp;navigate=yes">Place Gambetta</a></h3>
+          <h3>3. <a class="main" data-place="49.893516,2.297593" href="https://waze.com/ul?ll=49.893516,2.297593&amp;navigate=yes">Place Gambetta</a></h3>
           <p>Le décor de la Promenade des Sorciers, puis les chalets de la place de l'Hôtel-de-Ville.</p>
-          <div class="go"><span class="btn small glass"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.6 2.4 2.9 8.3c-.9.4-.8 1.6.1 1.9l5.3 1.5 1.5 5.3c.3.9 1.5 1 1.9.1z"/></svg>Ouvrir dans Waze</span></div>
+          <div class="apps" role="group" aria-label="Ouvrir Place Gambetta dans"><div class="apps-row"><a class="app" href="https://waze.com/ul?ll=49.893516,2.297593&amp;navigate=yes"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/47/c5/e347c531-78b2-1933-7a21-eef3dc85da25/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Waze</a><a class="app" href="https://www.google.com/maps/search/?api=1&amp;query=Place%20Gambetta%2C%20Amiens"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/e9/65/c6e9659d-5554-35a8-5b67-d500214c93c3/maps_2025-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy"><span><span class="sr">Google </span>Maps</span></a><a class="app" href="https://maps.apple.com/?q=Place%20Gambetta&amp;ll=49.893516,2.297593"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/98/53/2e/98532ed4-879d-02f7-5021-84082f28593e/mapsCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Plans</a></div></div>
         </div>
       </article>
 
       <article class="tile photo lit rise">
         <img loading="lazy" width="1920" height="1279" alt="Le quai Bélu et ses reflets dans la Somme, la nuit" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Amiens%2C_Le_quai_B%C3%A9lu_de_nuit..jpg/1280px-Amiens%2C_Le_quai_B%C3%A9lu_de_nuit..jpg">
         <div class="in">
-          <h3>4. <a class="main" href="https://waze.com/ul?ll=49.896228,2.305022&amp;navigate=yes">Quartier Saint-Leu</a></h3>
+          <h3>4. <a class="main" data-place="49.896228,2.305022" href="https://waze.com/ul?ll=49.896228,2.305022&amp;navigate=yes">Quartier Saint-Leu</a></h3>
           <p>Les canaux, le quai Bélu, la place du Don et leurs petites boutiques.</p>
           <ul class="shops">
-            <li><a href="https://waze.com/ul?ll=49.898039,2.302597&amp;navigate=yes">La petite Boutique de Saint-Leu <span>10 h 30-19 h</span></a></li>
-            <li><a href="https://waze.com/ul?ll=49.895972,2.303458&amp;navigate=yes">La Galerne <span>14-19 h</span></a></li>
+            <li><a data-place="49.898039,2.302597" href="https://waze.com/ul?ll=49.898039,2.302597&amp;navigate=yes">La petite Boutique de Saint-Leu <span>10 h 30-19 h</span></a></li>
+            <li><a data-place="49.895972,2.303458" href="https://waze.com/ul?ll=49.895972,2.303458&amp;navigate=yes">La Galerne <span>14-19 h</span></a></li>
           </ul>
-          <div class="go"><span class="btn small glass"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.6 2.4 2.9 8.3c-.9.4-.8 1.6.1 1.9l5.3 1.5 1.5 5.3c.3.9 1.5 1 1.9.1z"/></svg>Ouvrir dans Waze</span></div>
+          <div class="apps" role="group" aria-label="Ouvrir Quai Bélu, Saint-Leu dans"><div class="apps-row"><a class="app" href="https://waze.com/ul?ll=49.896228,2.305022&amp;navigate=yes"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/47/c5/e347c531-78b2-1933-7a21-eef3dc85da25/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Waze</a><a class="app" href="https://www.google.com/maps/search/?api=1&amp;query=Quai%20B%C3%A9lu%2C%20Amiens"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/e9/65/c6e9659d-5554-35a8-5b67-d500214c93c3/maps_2025-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy"><span><span class="sr">Google </span>Maps</span></a><a class="app" href="https://maps.apple.com/?q=Quai%20B%C3%A9lu%2C%20Saint-Leu&amp;ll=49.896228,2.305022"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/98/53/2e/98532ed4-879d-02f7-5021-84082f28593e/mapsCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Plans</a></div></div>
         </div>
       </article>
 
       <article class="tile rise">
-        <h3>5. <a class="main" href="https://waze.com/ul?ll=49.894752,2.300718&amp;navigate=yes">La cathédrale</a></h3>
+        <h3>5. <a class="main" data-place="49.894752,2.300718" href="https://waze.com/ul?ll=49.894752,2.300718&amp;navigate=yes">La cathédrale</a></h3>
         <p>On termine sur le parvis, au bon endroit pour le spectacle de 19 h. Pour des macarons d'Amiens avant :</p>
         <ul class="shops">
-          <li><a href="https://waze.com/ul?ll=49.895373,2.300746&amp;navigate=yes">Jean Trogneux, 23 rue André <span>10-18 h</span></a></li>
+          <li><a data-place="49.895373,2.300746" href="https://waze.com/ul?ll=49.895373,2.300746&amp;navigate=yes">Jean Trogneux, 23 rue André <span>10-18 h</span></a></li>
         </ul>
-        <div class="go"><span class="btn small line glass"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.6 2.4 2.9 8.3c-.9.4-.8 1.6.1 1.9l5.3 1.5 1.5 5.3c.3.9 1.5 1 1.9.1z"/></svg>Ouvrir dans Waze</span></div>
+        <div class="apps" role="group" aria-label="Ouvrir Parvis de la cathédrale dans"><div class="apps-row"><a class="app" href="https://waze.com/ul?ll=49.894752,2.300718&amp;navigate=yes"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/47/c5/e347c531-78b2-1933-7a21-eef3dc85da25/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Waze</a><a class="app" href="https://www.google.com/maps/search/?api=1&amp;query=Cath%C3%A9drale%20Notre-Dame%20d%27Amiens"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/e9/65/c6e9659d-5554-35a8-5b67-d500214c93c3/maps_2025-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy"><span><span class="sr">Google </span>Maps</span></a><a class="app" href="https://maps.apple.com/?q=Parvis%20de%20la%20cath%C3%A9drale&amp;ll=49.894752,2.300718"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/98/53/2e/98532ed4-879d-02f7-5021-84082f28593e/mapsCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Plans</a></div></div>
       </article>
     </div>
     <p class="note"><b>Fermés aujourd'hui d'après Google Maps :</b> Galeries Lafayette, Fnac, Zara, Sephora et Mango. Les horaires des boutiques viennent aussi de Google Maps et peuvent changer un dimanche de fêtes.</p>
@@ -322,8 +350,8 @@ footer a{color:#424245;text-decoration:underline}
           <div><dt>À huit</dt><dd>Sans réservation, plutôt deux tables voisines</dd></div>
           <div><dt>Adresse</dt><dd>29 rue de Beauvais</dd></div>
         </dl>
+        <div class="apps" role="group" aria-label="Ouvrir PANÙ dans"><div class="apps-row"><a class="app" href="https://waze.com/ul?ll=49.892634,2.293352&amp;navigate=yes"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/47/c5/e347c531-78b2-1933-7a21-eef3dc85da25/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Waze</a><a class="app" href="https://www.google.com/maps/search/?api=1&amp;query=PAN%C3%99%2029%20rue%20de%20Beauvais%20Amiens&amp;query_place_id=ChIJq_XdWtuF50cRuASUf0CBIqg"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/e9/65/c6e9659d-5554-35a8-5b67-d500214c93c3/maps_2025-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy"><span><span class="sr">Google </span>Maps</span></a><a class="app" href="https://maps.apple.com/?q=PAN%C3%99&amp;ll=49.892634,2.293352"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/98/53/2e/98532ed4-879d-02f7-5021-84082f28593e/mapsCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Plans</a></div></div>
         <div class="actions">
-          <a class="btn glass" href="https://waze.com/ul?ll=49.892634,2.293352&amp;navigate=yes"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.6 2.4 2.9 8.3c-.9.4-.8 1.6.1 1.9l5.3 1.5 1.5 5.3c.3.9 1.5 1 1.9.1z"/></svg>Ouvrir dans Waze</a>
           <a class="btn line glass" target="_blank" rel="noopener" href="https://www.panu.fr/">Site</a>
         </div>
       </article>
@@ -337,10 +365,10 @@ footer a{color:#424245;text-decoration:underline}
           <div><dt>À huit</dt><dd>À confirmer par téléphone</dd></div>
           <div><dt>Adresse</dt><dd>4 rue de Beauvais</dd></div>
         </dl>
+        <div class="apps" role="group" aria-label="Ouvrir L&#x27;Eden Burger dans"><div class="apps-row"><a class="app" href="https://waze.com/ul?ll=49.893068,2.294779&amp;navigate=yes"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/47/c5/e347c531-78b2-1933-7a21-eef3dc85da25/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Waze</a><a class="app" href="https://www.google.com/maps/search/?api=1&amp;query=L%27Eden%20Burger%204%20rue%20de%20Beauvais%20Amiens&amp;query_place_id=ChIJafQ-_wyF50cRoDe08gajtLY"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/e9/65/c6e9659d-5554-35a8-5b67-d500214c93c3/maps_2025-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy"><span><span class="sr">Google </span>Maps</span></a><a class="app" href="https://maps.apple.com/?q=L%27Eden%20Burger&amp;ll=49.893068,2.294779"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/98/53/2e/98532ed4-879d-02f7-5021-84082f28593e/mapsCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Plans</a></div></div>
         <div class="actions">
           <a class="btn glass" href="tel:+33322334595"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.2 2.5 4.1 3.1c-1 .3-1.6 1.2-1.5 2.2.8 6.400 5.700 11.300 12.100 12.100 1 .1 1.900-.5 2.200-1.500l.6-2.100c.2-.7-.1-1.400-.8-1.700l-2.700-1.200c-.6-.3-1.300-.1-1.700.4l-1 1.200a10.600 10.600 0 0 1-3.800-3.800l1.200-1c.5-.4.700-1.100.4-1.700L7.900 3.300c-.3-.7-1-1-1.700-.8z"/></svg>03 22 33 45 95</a>
           <a class="btn line glass" target="_blank" rel="noopener" href="https://reservation.laddition.com/booking/eden-burger">Réserver</a>
-          <a class="btn line glass" href="https://waze.com/ul?ll=49.893068,2.294779&amp;navigate=yes"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.6 2.4 2.9 8.3c-.9.4-.8 1.6.1 1.9l5.3 1.5 1.5 5.3c.3.9 1.5 1 1.9.1z"/></svg>Waze</a>
         </div>
       </article>
     </div>
@@ -353,8 +381,8 @@ footer a{color:#424245;text-decoration:underline}
       <h2>Chroma. Dernier soir.</h2>
       <p class="lede"><b>19 h, sur le parvis. Gratuit.</b> Pendant environ 50 minutes, la façade de la cathédrale retrouve ses couleurs.</p>
       <p class="count" id="count" hidden></p>
-      <div class="actions">
-        <a class="btn glass" href="https://waze.com/ul?ll=49.894752,2.300718&amp;navigate=yes"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.6 2.4 2.9 8.3c-.9.4-.8 1.6.1 1.9l5.3 1.5 1.5 5.3c.3.9 1.5 1 1.9.1z"/></svg>Aller au parvis</a>
+      <div class="apps" role="group" aria-label="Ouvrir Parvis de la cathédrale dans"><div class="apps-row"><a class="app" href="https://waze.com/ul?ll=49.894752,2.300718&amp;navigate=yes"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/47/c5/e347c531-78b2-1933-7a21-eef3dc85da25/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Waze</a><a class="app" href="https://www.google.com/maps/search/?api=1&amp;query=Cath%C3%A9drale%20Notre-Dame%20d%27Amiens"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/e9/65/c6e9659d-5554-35a8-5b67-d500214c93c3/maps_2025-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy"><span><span class="sr">Google </span>Maps</span></a><a class="app" href="https://maps.apple.com/?q=Parvis%20de%20la%20cath%C3%A9drale&amp;ll=49.894752,2.300718"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/98/53/2e/98532ed4-879d-02f7-5021-84082f28593e/mapsCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="20" height="20" alt="" loading="lazy">Plans</a></div></div>
+        <div class="actions">
         <a class="btn line glass" target="_blank" rel="noopener" href="https://www.amiens-tourisme.com/chroma">En savoir plus</a>
       </div>
       <div class="also">
@@ -375,9 +403,19 @@ footer a{color:#424245;text-decoration:underline}
       <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Amiens_-_Cath%C3%A9drale_-_Lumi%C3%A8re_2024_RA.jpg">cathédrale</a>, René Hourdry, CC0 ;
       <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Amiens,_Fr-80,No%C3%ABl_2026.jpg">place Gambetta</a>, APictche, <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> ;
       <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Amiens,_Le_quai_B%C3%A9lu_de_nuit..jpg">quai Bélu</a>, François laheyne, <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> ;
-      <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:La_fa%C3%A7ade_de_la_Cath%C3%A9drale_Notre-Dame_d%27Amiens_illumin%C3%A9e_en_tout_couleur.JPG">façade en couleurs</a>, Jean Bester, <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>. Boutons et menu adaptés de composants de <a target="_blank" rel="noopener" href="https://21st.dev/@jahed/components/apple-tahoe-liquid-glass-button">Moderato</a> et <a target="_blank" rel="noopener" href="https://21st.dev/@minhxthanh/components/slide-tabs">Le Thanh</a> (21st.dev).</p>
+      <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:La_fa%C3%A7ade_de_la_Cath%C3%A9drale_Notre-Dame_d%27Amiens_illumin%C3%A9e_en_tout_couleur.JPG">façade en couleurs</a>, Jean Bester, <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>. Boutons et menu adaptés de composants de <a target="_blank" rel="noopener" href="https://21st.dev/@jahed/components/apple-tahoe-liquid-glass-button">Moderato</a> et <a target="_blank" rel="noopener" href="https://21st.dev/@minhxthanh/components/slide-tabs">Le Thanh</a> (21st.dev). Waze, Google Maps et Plans sont des marques de leurs propriétaires.</p>
   </div>
 </footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="card">
+    <h2 id="sheet-title"></h2>
+    <a data-app="waze" href="#"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/47/c5/e347c531-78b2-1933-7a21-eef3dc85da25/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="40" height="40" alt="">Waze</a>
+    <a data-app="google" href="#"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/e9/65/c6e9659d-5554-35a8-5b67-d500214c93c3/maps_2025-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/180x180bb.jpg" width="40" height="40" alt="">Google Maps</a>
+    <a data-app="plans" href="#"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/98/53/2e/98532ed4-879d-02f7-5021-84082f28593e/mapsCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/180x180bb.jpg" width="40" height="40" alt="">Plans</a>
+  </div>
+  <button type="button">Annuler</button>
+</dialog>
 
 <script>
 (function(){
@@ -412,13 +450,27 @@ footer a{color:#424245;text-decoration:underline}
   }
   read();
 
+  // Choix de l'application pour un lieu ou une boutique
+  var places={"49.892183,2.305071":["Rue Lamartine","https://www.google.com/maps/dir/?api=1&destination=Rue%20Lamartine%2C%2080000%20Amiens&travelmode=driving","https://maps.apple.com/?daddr=49.892183,2.305071&dirflg=d"],"49.888979,2.299114":["Mail Albert 1er","https://www.google.com/maps/dir/?api=1&destination=Mail%20Albert%201er%2C%2080000%20Amiens&travelmode=driving","https://maps.apple.com/?daddr=49.888979,2.299114&dirflg=d"],"49.891977,2.308984":["Parking Amiens 2","https://www.google.com/maps/dir/?api=1&destination=Parking%20Effia%20Amiens%202%2C%20Boulevard%20d%27Alsace%20Lorraine%2C%20Amiens&travelmode=driving","https://maps.apple.com/?daddr=49.891977,2.308984&dirflg=d"],"49.891236,2.303027":["Place René-Goblet","https://www.google.com/maps/search/?api=1&query=Place%20Ren%C3%A9%20Goblet%2C%20Amiens","https://maps.apple.com/?q=Place%20Ren%C3%A9-Goblet&ll=49.891236,2.303027"],"49.890708,2.305502":["HEMA","https://www.google.com/maps/search/?api=1&query=HEMA%20rue%20de%20Noyon%20Amiens","https://maps.apple.com/?q=HEMA&ll=49.890708,2.305502"],"49.890879,2.304352":["Magical Store","https://www.google.com/maps/search/?api=1&query=Magical%20Store%20Amiens","https://maps.apple.com/?q=Magical%20Store&ll=49.890879,2.304352"],"49.891156,2.304702":["Skyclub Vintage","https://www.google.com/maps/search/?api=1&query=Skyclub%20Vintage%20Amiens","https://maps.apple.com/?q=Skyclub%20Vintage&ll=49.891156,2.304702"],"49.892314,2.299984":["Rue des Trois-Cailloux","https://www.google.com/maps/search/?api=1&query=Rue%20des%20Trois%20Cailloux%2C%20Amiens","https://maps.apple.com/?q=Rue%20des%20Trois-Cailloux&ll=49.892314,2.299984"],"49.892659,2.299407":["Aroma-Zone","https://www.google.com/maps/search/?api=1&query=Aroma-Zone%20Amiens","https://maps.apple.com/?q=Aroma-Zone&ll=49.892659,2.299407"],"49.892494,2.299351":["Pimkie","https://www.google.com/maps/search/?api=1&query=Pimkie%20rue%20des%20Trois%20Cailloux%20Amiens","https://maps.apple.com/?q=Pimkie&ll=49.892494,2.299351"],"49.892238,2.300532":["Devred","https://www.google.com/maps/search/?api=1&query=Devred%20rue%20des%20Trois%20Cailloux%20Amiens","https://maps.apple.com/?q=Devred&ll=49.892238,2.300532"],"49.892044,2.300578":["Les Bougies de Charroux","https://www.google.com/maps/search/?api=1&query=Les%20Bougies%20de%20Charroux%20Amiens","https://maps.apple.com/?q=Les%20Bougies%20de%20Charroux&ll=49.892044,2.300578"],"49.893516,2.297593":["Place Gambetta","https://www.google.com/maps/search/?api=1&query=Place%20Gambetta%2C%20Amiens","https://maps.apple.com/?q=Place%20Gambetta&ll=49.893516,2.297593"],"49.896228,2.305022":["Quai Bélu, Saint-Leu","https://www.google.com/maps/search/?api=1&query=Quai%20B%C3%A9lu%2C%20Amiens","https://maps.apple.com/?q=Quai%20B%C3%A9lu%2C%20Saint-Leu&ll=49.896228,2.305022"],"49.898039,2.302597":["La petite Boutique de Saint-Leu","https://www.google.com/maps/search/?api=1&query=La%20petite%20Boutique%20de%20Saint-Leu%20Amiens","https://maps.apple.com/?q=La%20petite%20Boutique%20de%20Saint-Leu&ll=49.898039,2.302597"],"49.895972,2.303458":["La Galerne","https://www.google.com/maps/search/?api=1&query=La%20Galerne%20place%20du%20Don%20Amiens","https://maps.apple.com/?q=La%20Galerne&ll=49.895972,2.303458"],"49.894752,2.300718":["Parvis de la cathédrale","https://www.google.com/maps/search/?api=1&query=Cath%C3%A9drale%20Notre-Dame%20d%27Amiens","https://maps.apple.com/?q=Parvis%20de%20la%20cath%C3%A9drale&ll=49.894752,2.300718"],"49.895373,2.300746":["Jean Trogneux","https://www.google.com/maps/search/?api=1&query=Jean%20Trogneux%2023%20rue%20Andr%C3%A9%20Amiens","https://maps.apple.com/?q=Jean%20Trogneux&ll=49.895373,2.300746"]}, sheet=document.getElementById('sheet');
+  if(sheet.showModal){
+    document.addEventListener('click',function(e){
+      var a=e.target.closest('a[data-place]');if(!a||e.metaKey||e.ctrlKey)return;
+      var d=places[a.dataset.place];if(!d)return;e.preventDefault();
+      document.getElementById('sheet-title').textContent='Ouvrir '+d[0]+' avec';
+      var u={waze:a.href,google:d[1],plans:d[2]};
+      sheet.querySelectorAll('[data-app]').forEach(function(x){x.href=u[x.dataset.app]});
+      sheet.showModal();
+    });
+    sheet.addEventListener('click',function(e){if(e.target===sheet||e.target.closest('button,a'))sheet.close()});
+  }
+
   // Boutons : reflet sous le doigt et léger ressort à l'appui
   document.querySelectorAll('.btn').forEach(function(b){
     function light(e){var r=b.getBoundingClientRect();b.style.setProperty('--gx',e.clientX-r.left+'px');b.style.setProperty('--gy',e.clientY-r.top+'px')}
-    var zone=b.closest('.go')?b.closest('.tile'):b;
+    var zone=b;
     b.style.setProperty('--grow',1+Math.min(.16,8/Math.max(b.offsetWidth,1)));
     zone.addEventListener('pointermove',light,{passive:true});
-    zone.addEventListener('pointerdown',function(e){if(zone!==b&&e.target.closest('.shops'))return;light(e);b.classList.add('down')},{passive:true});
+    zone.addEventListener('pointerdown',function(e){light(e);b.classList.add('down')},{passive:true});
     ['pointerup','pointercancel','pointerleave'].forEach(function(t){zone.addEventListener(t,function(){b.classList.remove('down')})});
   });
 })();
